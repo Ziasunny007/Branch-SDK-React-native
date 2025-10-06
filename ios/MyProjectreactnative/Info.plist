@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>MyProjectreactnative</string>
+	<string>SunnyReactNativeBranch</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -42,8 +42,6 @@
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
-	<key>NSLocationWhenInUseUsageDescription</key>
-	<string></string>
 	<key>RCTNewArchEnabled</key>
 	<true/>
 	<key>UILaunchStoryboardName</key>
@@ -65,5 +63,12 @@
 		<key>live</key>
 		<string>key_live_dud90ERWdNkPbFJ87vjjZjkcFtkzmZBt</string>
 	</dict>
+	<key>branch_universal_link_domains</key>
+	<array>
+		<string>na520.app.link</string>
+		<string>na520-alternate.app.link</string>
+		<string>na520.test-app.link</string>
+		<string>na520-alternate.test-app.link</string>
+	</array>
 </dict>
 </plist>

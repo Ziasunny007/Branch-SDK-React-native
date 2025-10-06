@@ -1,22 +1,33 @@
 package com.myprojectreactnative
 
+import android.content.Intent
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate
 import com.facebook.react.defaults.DefaultNewArchitectureEntryPoint.fabricEnabled
 import com.facebook.react.defaults.DefaultReactActivityDelegate
 
+// 👉 Import Branch SDK
+import io.branch.rnbranch.RNBranchModule
+
 class MainActivity : ReactActivity() {
 
-  /**
-   * Returns the name of the main component registered from JavaScript. This is used to schedule
-   * rendering of the component.
-   */
   override fun getMainComponentName(): String = "MyProjectreactnative"
 
-  /**
-   * Returns the instance of the [ReactActivityDelegate]. We use [DefaultReactActivityDelegate]
-   * which allows you to enable New Architecture with a single boolean flags [fabricEnabled]
-   */
   override fun createReactActivityDelegate(): ReactActivityDelegate =
       DefaultReactActivityDelegate(this, mainComponentName, fabricEnabled)
+
+  override fun onStart() {
+    super.onStart()
+    RNBranchModule.enableLogging();
+    RNBranchModule.initSession(intent?.data, this)
+  }
+
+  // ✅ CORRECTED VERSION WITH NULL CHECK
+  override fun onNewIntent(intent: Intent?) {
+    super.onNewIntent(intent)
+    // Add a null check before passing the intent to the Branch module
+    if (intent != null) {
+        RNBranchModule.onNewIntent(intent)
+    }
+  }
 }
